@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2 class="mb-2">Analysis History</h2>
+    
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Video Title</th>
+                    <th>Clickbait Prob.</th>
+                    <th>Risk Level</th>
+                    <th>Final Prediction</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in history %}
+                <tr>
+                    <td class="text-secondary">{{ item.analysis_timestamp[:16] }}</td>
+                    <td>
+                        <div style="font-weight: 500; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                            {{ item.title or 'Unknown Title' }}
+                        </div>
+                    </td>
+                    <td>
+                        <div class="progress-bg" style="width: 100px; margin-top: 0; display: inline-block; vertical-align: middle; margin-right: 10px;">
+                            <div class="progress-fill" style="width: {{ item.clickbait_probability }}%; background: {% if item.clickbait_probability > 50 %}var(--danger){% else %}var(--success){% endif %};"></div>
+                        </div>
+                        {{ item.clickbait_probability }}%
+                    </td>
+                    <td>
+                        <span class="badge {% if item.risk_level == 'LOW' %}badge-success{% elif item.risk_level == 'MODERATE' %}badge-warning{% else %}badge-danger{% endif %}">
+                            {{ item.risk_level }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if item.prediction == 'CLICKBAIT' %}
+                        <strong class="text-danger">Clickbait</strong>
+                        {% else %}
+                        <strong class="text-success">Non-Clickbait</strong>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                
+                {% if not history %}
+                <tr>
+                    <td colspan="5" class="text-center text-secondary">No videos analyzed yet.</td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

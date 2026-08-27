@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center mb-2">
+    <h1>System Dashboard</h1>
+    <p class="text-secondary">Global statistics and model performance</p>
+</div>
+
+<div class="grid-2">
+    <div class="card text-center">
+        <h3 class="text-secondary mb-2">Total Videos Analyzed</h3>
+        <div style="font-size: 4rem; font-weight: 800; color: var(--text-primary);">
+            {{ stats.total }}
+        </div>
+    </div>
+    
+    <div class="card text-center">
+        <h3 class="text-secondary mb-2">Clickbait Detection Rate</h3>
+        <div style="font-size: 4rem; font-weight: 800; color: var(--danger);">
+            {{ stats.clickbait_pct }}%
+        </div>
+        <p style="margin-top: 1rem;">
+            <span class="badge badge-danger">{{ stats.clickbait_count }} Clickbait</span>
+            <span class="badge badge-success">{{ stats.safe_count }} Safe</span>
+        </p>
+    </div>
+</div>
+
+<div class="card">
+    <h2 class="mb-2">Baseline Model Comparison (From Base Paper Reproduction)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Model Architecture</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>ROC-AUC</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for model_name, metrics in stats.models.items() %}
+            <tr>
+                <td><strong>{{ model_name }}</strong></td>
+                <td>{{ (metrics.accuracy * 100)|round(1) }}%</td>
+                <td>{{ (metrics.precision * 100)|round(1) }}%</td>
+                <td>{{ (metrics.recall * 100)|round(1) }}%</td>
+                <td>{{ (metrics.f1 * 100)|round(1) }}%</td>
+                <td>{{ (metrics.roc_auc)|round(3) }}</td>
+            </tr>
+            {% endfor %}
+            {% if not stats.models %}
+            <tr>
+                <td colspan="6" class="text-center text-secondary">No models trained yet. Please run the training pipeline.</td>
+            </tr>
+            {% endif %}
+            
+            <tr style="background: rgba(59, 130, 246, 0.1);">
+                <td><strong>Proposed Multimodal Ensemble</strong></td>
+                <td colspan="5" class="text-center text-accent">Configured actively via heuristic weighting layer</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}

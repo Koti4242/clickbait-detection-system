@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 800px; margin: 0 auto;">
+    <h1 class="mb-2">About This Project</h1>
+    
+    <div style="font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem;">
+        <p>This application is the implementation for the final-year project: <strong>"AI-Powered Multimodal Clickbait Detection and Explainable Content Analysis for YouTube Videos"</strong>.</p>
+    </div>
+    
+    <h3 class="text-accent mb-2">Research Foundation</h3>
+    <p style="margin-bottom: 1.5rem;">
+        This project is built upon the baseline research paper <em>"Clickbait Detection in YouTube Videos"</em> (Gothankar, Di Troia, Stamp). 
+        The base paper established that using Machine Learning models (Logistic Regression, Random Forest, MLP) with text embeddings (Word2Vec, BERT) and video metadata yields high accuracy in detecting clickbait.
+    </p>
+    
+    <h3 class="text-accent mb-2">Proposed Architecture (Novel Extension)</h3>
+    <p style="margin-bottom: 1rem;">
+        While the base paper focused primarily on video title, description, and statistical metadata, this system introduces a <strong>Multimodal Ensemble Architecture</strong> and an <strong>Explainable AI Layer</strong> by adding:
+    </p>
+    <ul style="margin-left: 1.5rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
+        <li style="margin-bottom: 0.5rem;"><strong>Thumbnail OCR Analysis:</strong> Extracts text embedded directly into the thumbnail image using Optical Character Recognition, recognizing that creators often hide clickbait text in the image itself.</li>
+        <li style="margin-bottom: 0.5rem;"><strong>Transcript Semantic Similarity:</strong> Fetches the actual video transcript and computes its cosine similarity to the title using TF-IDF / Transformer embeddings to detect "Title-Content Mismatch".</li>
+        <li style="margin-bottom: 0.5rem;"><strong>Linguistic Pattern Detection:</strong> Identifies curiosity gaps, sensational wording, emotional language, and excessive capitalization to provide explainable reasoning.</li>
+        <li style="margin-bottom: 0.5rem;"><strong>Explainable AI Layer:</strong> Outputs interpretable risk levels, component scores, and specific warnings instead of a simple binary classification.</li>
+    </ul>
+
+    <h3 class="text-accent mb-2">Limitations & Future Work</h3>
+    <p style="margin-bottom: 1rem; color: var(--text-secondary);">
+        Current limitations include rate limits on external APIs (YouTube transcripts) and the computational cost of running heavy Transformer models locally without a GPU. Future iterations could explore:
+    </p>
+    <ul style="margin-left: 1.5rem; color: var(--text-secondary);">
+        <li>Implementing visual feature extraction from thumbnails (e.g., face detection, brightness).</li>
+        <li>Analyzing comment network structures.</li>
+        <li>Deploying DistilBERT directly in the production inference pipeline on GPU-accelerated cloud infrastructure.</li>
+    </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS analysis_history (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    video_id TEXT,
+    title TEXT,
+    description TEXT,
+    thumbnail_url TEXT,
+    views INTEGER,
+    likes INTEGER,
+    comments INTEGER,
+    channel_name TEXT,
+    subscriber_count INTEGER,
+    transcript_available BOOLEAN,
+    title_similarity REAL,
+    clickbait_probability REAL,
+    non_clickbait_probability REAL,
+    prediction TEXT,
+    confidence REAL,
+    risk_level TEXT,
+    analysis_timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+);

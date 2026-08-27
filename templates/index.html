@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero text-center">
+    <h1>Detect Clickbait Before You Click</h1>
+    <p class="text-secondary" style="font-size: 1.25rem; margin-bottom: 2rem;">
+        AI-powered multimodal analysis of YouTube titles, thumbnails, metadata, and video transcripts.
+    </p>
+    
+    {% if error %}
+    <div class="alert alert-danger" style="max-width: 600px; margin: 0 auto 2rem auto;">
+        {{ error }}
+    </div>
+    {% endif %}
+    
+    <div class="card" style="max-width: 800px; margin: 0 auto; text-align: left;">
+        <h2 class="mb-2">Analyze a YouTube Video</h2>
+        <form action="{{ url_for('analyze') }}" method="POST">
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">YouTube URL</label>
+                <input type="url" name="url" placeholder="https://www.youtube.com/watch?v=..." required>
+            </div>
+            
+            <button type="submit" class="btn" style="width: 100%;">
+                <span id="analyzeBtnText">Analyze URL</span>
+            </button>
+        </form>
+    </div>
+    
+    <div class="card" style="max-width: 800px; margin: 0 auto; text-align: left;">
+        <h2 class="mb-2">Manual Input Analysis</h2>
+        <form action="{{ url_for('analyze') }}" method="POST">
+            <div class="grid-2">
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Video Title</label>
+                    <input type="text" name="manual_title" required>
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Views</label>
+                    <input type="number" name="manual_views" value="0">
+                </div>
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Description (Optional)</label>
+                <textarea name="manual_desc" rows="3"></textarea>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Transcript Extract (Optional for Similarity Check)</label>
+                <textarea name="manual_transcript" rows="3"></textarea>
+            </div>
+            
+            <button type="submit" class="btn" style="background-color: var(--text-secondary);">
+                Analyze Manual Data
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.querySelector('form').addEventListener('submit', function(e) {
+        document.getElementById('analyzeBtnText').innerText = "Analyzing... (This may take a few seconds)";
+    });
+</script>
+{% endblock %}
